@@ -271,7 +271,7 @@ function paintPanel(){
    opt.dataset.ui='choice-'+i;opt.setAttribute('aria-pressed',String((mode==='local'?localChoice:mode==='demo'&&proof.length?roundChoice:mode==='wallet'&&walletPending?walletPending.choice:choice)===i));
    opt.disabled=mode==='local'?localStep>0:mode==='demo'?(busy||pending||proof.length>0):(walletBusy||!!walletPending||!!walletProof||walletVoted);choices.append(opt);
  });
- const sponsorBlocked=mode==='demo'&&status==='sponsorNotConfigured'&&!invite;
+ const sponsorBlocked=mode==='demo';
  if(!sponsorBlocked&&!(mode==='local'&&localStep>0))panel.append(choices);
  if(mode==='local'){
    if(localStep>0){
@@ -288,36 +288,7 @@ function paintPanel(){
    });
    action.dataset.ui='primary';action.disabled=localChoice===null;panel.append(action);
  }else if(mode==='demo'){
-   if(!invite&&status!=='sponsorNotConfigured'&&!busy){
-     panel.append(n('p','vmap-state',c.demoModeHint));
-     const label=n('label',null,c.code),field=n('input');field.type='password';field.maxLength=48;field.autocomplete='off';field.dataset.ui='code';field.value=draft;field.spellcheck=false;field.autocapitalize='none';
-     field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();panel.querySelector('[data-ui=primary]')?.click();}});
-     label.append(field);panel.append(label);
-   }
-   if(proof.length<3&&!(status==='sponsorNotConfigured'&&!invite)&&!(!invite&&busy)){
-     const action=b(!invite?openCode:canSign?sponsoredActions[proof.length]:c.read,'vmap-primary',()=>{
-       if(!invite){
-         const field=panel.querySelector('input[type=password]');
-         if(!/^[0-9a-f]{48}$/.test(field?.value.trim()??'')){status='missingCode';paintPanel();panel.querySelector('input[type=password]')?.focus();return;}
-         invite=field.value.trim();field.value='';void request('GET');return;
-       }
-       void request(canSign?'POST':'GET');
-     });
-     if(invite&&!pending&&(proof.length===1||proof.length===2))panel.append(n('p','vmap-stage-help',proof.length===1?c.refer:c.accept));
-     action.dataset.ui='primary';
-     action.disabled=busy||(canSign&&proof.length===0&&choice===null);panel.append(action);
-   }
-   const state=n('p','vmap-state',proof.length===3?c.demoDone:sponsorBlocked?c.lockedShort:busy&&!invite?c.checkingDemo:c[status]??'');
-   live.textContent=state.textContent;panel.append(live);
-   const ol=n('ol','vmap-receipts');
-   c.steps.slice(0,proof.length).forEach((label,index)=>{
-     const li=n('li');li.append(n('strong',null,label));
-     if(proof[index]){
-        const a=n('a',null,c.scan);a.href=proof[index].url;a.rel='noopener noreferrer';a.target='_blank';a.setAttribute('aria-label',label+' · '+c.scan);li.append(a);
-     }else li.append(n('span',null,c.waiting));
-     ol.append(li);
-   });
-   if(proof.length)panel.append(ol);
+   live.textContent=c.lockedShort;panel.append(live);
  }else{
    const step=walletPending?'read':!walletAccount?'connect':'send', present=hasProvider();
    const chosen=walletPending?.choice??choice;
@@ -349,10 +320,10 @@ function paintPanel(){
    }else if(walletPending)panel.append(n('p','vmap-state',c.waitingReceipt));
  }
  if(mode==='wallet'&&!walletPending&&!walletProof&&!walletUncertain){
-   const use=b(c.sponsoredRoute,'vmap-text-action',()=>{mode='demo';storePublic();paintPanel();void request('GET');});
+   const use=b(c.sponsoredRoute,'vmap-text-action',()=>{mode='demo';storePublic();paintPanel();});
    use.dataset.ui='sponsored-route';panel.append(use);
  }
- if(mode==='demo'&&!invite){
+ if(mode==='demo'){
    const link=outlink(es?'Obtén el código de invitación aquí':'Get an invitation code here','https://github.com/DNO8/vaca-fuji-jurado/blob/main/README.md#demo-para-el-jurado-voto-en-fuji-sin-conectar-una-billetera');
    link.dataset.ui='vaca-readme-help';
    panel.append(link);
