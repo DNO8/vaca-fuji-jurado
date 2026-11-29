@@ -10,7 +10,7 @@ Un vecino vota por agua, alimentos o abrigo. La junta de vecinos deriva la prior
 
 ## Demo para el jurado: voto en Fuji sin conectar una billetera
 
-1. Abre la [vista de evaluación](https://vaca-gobernanza-react-preview-6stue13qk.vercel.app/?_vercel_share=m0iZCCmbZbMURlWe7OWAALNLBCMimZSH). No necesitas iniciar sesión en Vercel ni conectar una billetera.
+1. Abre la [vista de evaluación](https://vaca-gobernanza-react-preview-hkoqb8t8y.vercel.app/?_vercel_share=15cV2FzkbNMoCg1HsifeLAkDBabkNSII). No necesitas iniciar sesión en Vercel ni conectar una billetera.
 2. Entra a **Sector Costero → Votar en Fuji → Billetera de VACA** e ingresa un código disponible.
 3. Elige una prioridad y confirma el voto. Después firma la derivación de la junta y la aceptación de la fundación. Comprueba el estado si una transacción sigue pendiente. Cada paso confirmado muestra un enlace a Snowtrace.
 
