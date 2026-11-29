@@ -8,6 +8,24 @@ Un vecino vota por agua, alimentos o abrigo. La junta de vecinos deriva la prior
 - En **Votar en Fuji**, una billetera compatible puede firmar un voto de prueba. Usa solo una cuenta de Fuji con tAVAX. El servidor verifica la transacción y su evento; nunca recibe ni guarda claves.
 - **Ver un ejemplo real en Snowtrace** enlaza una ronda de tres pasos ya finalizada, distinta del voto con Core. El modo de firma patrocinada de VACA no está habilitado en esta copia pública.
 
+## Demo para el jurado: voto en Fuji sin conectar una billetera
+
+1. Abre la [vista de evaluación](https://vaca-gobernanza-react-preview-6stue13qk.vercel.app/?_vercel_share=m0iZCCmbZbMURlWe7OWAALNLBCMimZSH). No necesitas iniciar sesión en Vercel ni conectar una billetera.
+2. Entra a **Sector Costero → Votar en Fuji → Billetera de VACA** e ingresa un código disponible.
+3. Elige una prioridad y confirma el voto. Después firma la derivación de la junta y la aceptación de la fundación. Comprueba el estado si una transacción sigue pendiente. Cada paso confirmado muestra un enlace a Snowtrace.
+
+Cada código permite **una ronda de tres pasos**. Si muestra «Recorrido completado», usa otro. Solo se usa AVAX de prueba; no se mueve dinero real. La aceptación deja constancia de un compromiso, no de la entrega de ayuda.
+
+**Vigencia:** hasta el lunes 30 de noviembre de 2026 a las **20:28**, hora de Santiago. Si se agotan o vencen, la [demo pública sin firma](https://vaca-fuji-jurado.vercel.app/) y los comprobantes de abajo siguen disponibles.
+
+| Ronda | Código |
+| --- | --- |
+| 1 | `ec1cc7eae83578a5ed306b1e00e177b6c9b1f1703e486451` |
+| 2 | `372e9458982c4491aaa9fc6bef0385b33db096bd8a8e3234` |
+| 3 | `7432ffb0dcdd18427bcc9ddd1aa869c91b7ac9616de3d8e6` |
+| 4 | `3f5a54c6d89cfa452234285bc75a366bea99200cd5888b7b` |
+| 5 | `82b2dc484f32e793a25976b926ad9a94911aaf16bafde772` |
+
 ## Comprobantes
 
 - [Contrato del voto conectado](https://testnet.snowtrace.io/address/0xB316201f97E1DcDb866Cca301508d562ddC966cA) y [voto por agua con Core](https://testnet.snowtrace.io/tx/0xa35ed0a8e07329ef9fb7c7368cf1d5cebe09299898ccfc042b802d5425e65eb0).
