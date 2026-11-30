@@ -44,6 +44,13 @@ Si solo quieres probar un voto con tu propia billetera **sin pedir un código**,
 
 ## Código de la demo
 
-`public/` contiene los archivos web desplegados, incluido el build de React, los recursos visuales y el módulo del mapa. Conserva [el aviso de React Bits](public/react-bits-license.txt), incluido como parte de esta aplicación. `api/` contiene las funciones públicas de solo lectura, sin el backend privado. Esta instantánea no incluye el código fuente de los contratos Solidity; sus direcciones y transacciones de Fuji están enlazadas arriba.
+`public/` contiene los archivos web desplegados, incluido el build de React, los recursos visuales y el módulo del mapa. Conserva [el aviso de React Bits](public/react-bits-license.txt), incluido como parte de esta aplicación. `api/` contiene las funciones públicas de solo lectura, sin el backend privado. El código fuente del contrato de evaluación está en `contracts/`.
+
+### Contrato de la demo en Fuji
+
+- [Fuente Solidity: `VacaFujiRounds.sol`](contracts/VacaFujiRounds.sol) · [contrato en Snowtrace](https://testnet.snowtrace.io/address/0xb40ab397b68612200edc24dd0687a598451a0bc1) · [transacción de despliegue](https://testnet.snowtrace.io/tx/0x49dcb9aaf7dfdad71597b18f19f8f851d6231cf4130292a981de4ae96b9b6a25).
+- Compilación reproducible: `solc 0.8.28+commit.7893614a`, ruta de entrada en Standard JSON `VacaFujiRounds.sol`, optimizador activado con `200` ejecuciones, `evmVersion: cancun`, sin `viaIR` ni ajustes de metadatos personalizados. El constructor recibe cuatro direcciones públicas en este orden: coordinador, patrocinador, junta y fundación.
+- La compilación coincide con la entrada de la transacción de despliegue al añadir los argumentos del constructor. También coincide con el código desplegado al considerar los valores inmutables del constructor. Keccak-256 del bytecode desplegado: `0x9df6e532df4c09650942225f091b194662be16bec5ff92c126222f4d6e2debc0`.
+- El contrato impone los roles y el orden de los tres pasos. Es una demo de testnet: no verifica la identidad o residencia de los participantes ni certifica una entrega. Los otros contratos enlazados son versiones distintas.
 
 Para ver la interacción local, ejecuta `python3 -m http.server 8080 --directory public` y abre `http://localhost:8080/`. Para habilitar las consultas a Fuji, usa el entorno Node indicado en `package.json` y sirve también las funciones Vercel de `api/`. No se requieren variables de entorno para esta versión. VACA en Avalanche es una demo separada de VACA en Stellar.
