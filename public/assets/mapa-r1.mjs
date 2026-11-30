@@ -43,9 +43,9 @@ const recoveryCopy={
 };
 const copy={
  es:{map:'Zonas de prueba',fict:'MAPA ILUSTRATIVO',hint:'Toca un punto para ver qué se puede priorizar.',zones:['Sector Costero','Sector Interior'],close:'Cerrar',priority:'¿Qué necesita este sector?',choices:['Alimentos','Agua','Abrigo'],choose:'Elige una prioridad',demo:'Sin billetera',wallet:'Con billetera',mode:'Modo de prueba',
-  simulation:'La demo patrocinada usa fondos de prueba en Avalanche Fuji. No mueve dinero real ni asigna ayuda.',walletDesc:'Usa una cuenta de prueba en Avalanche Fuji. La dirección y el voto serán públicos.',ineligible:'El perfil de prueba no está habilitado en el Sector Interior. No se enviará ningún voto.',availability:'Comprobando conexión con Fuji…', unavailable:'La firma de prueba no está habilitada. No se emitió ninguna transacción.',walletUnavailable:'La ruta con billetera todavía no está habilitada para este sector. No se solicitó ninguna firma.',pending:'Esperando confirmación en Fuji. No vuelvas a votar.',read:'Comprobar estado',send:'Registrar prioridad en Fuji',code:'Código de la demo privada',missingCode:'Ingresa el código de acceso.',denied:'Este código no habilita la demo.',offline:'No pudimos confirmar la operación. Comprueba el estado antes de intentar otro voto.',conflict:'La ronda ya tiene otra prioridad registrada.',confirmed:'El comprobante está confirmado en Fuji.',scan:'Ver en explorador',steps:['Voto del vecino','Derivación de la junta','Aceptación de la fundación'],waiting:'Sin comprobante confirmado',outside:'Fuera del piloto',open:'Participación habilitada',go:'Ir al mapa', local:'No registra ayuda ni entregas reales.'},
+  simulation:'La demo patrocinada usa fondos de prueba en Avalanche Fuji. No mueve dinero real ni asigna ayuda.',walletDesc:'Usa una cuenta de prueba en Avalanche Fuji. La dirección y el voto serán públicos.',ineligible:'Las votaciones de esta demo están abiertas en el Sector Costero.',goCoast:'Ir al Sector Costero',availability:'Comprobando conexión con Fuji…', unavailable:'La firma de prueba no está habilitada. No se emitió ninguna transacción.',walletUnavailable:'La ruta con billetera todavía no está habilitada para este sector. No se solicitó ninguna firma.',pending:'Esperando confirmación en Fuji. No vuelvas a votar.',read:'Comprobar estado',send:'Registrar prioridad en Fuji',code:'Código de la demo privada',missingCode:'Ingresa el código de acceso.',denied:'Este código no habilita la demo.',offline:'No pudimos confirmar la operación. Comprueba el estado antes de intentar otro voto.',conflict:'La ronda ya tiene otra prioridad registrada.',confirmed:'El comprobante está confirmado en Fuji.',scan:'Ver en explorador',steps:['Voto del vecino','Derivación de la junta','Aceptación de la fundación'],waiting:'Sin comprobante confirmado',outside:'Fuera del piloto',open:'Participación habilitada',go:'Ir al mapa', local:'No registra ayuda ni entregas reales.'},
  en:{map:'Demo areas',fict:'ILLUSTRATIVE MAP',hint:'Tap a pin to see which needs you can prioritize.',zones:['Coastal Area','Inland Area'],close:'Close',priority:'What does this area need?',choices:['Food','Water','Warm clothing'],choose:'Choose a priority',demo:'No wallet',wallet:'With wallet',mode:'Demo mode',
-  simulation:'Sponsored voting uses test funds on Avalanche Fuji. No real money or aid changes hands.',walletDesc:'Use a test account on Avalanche Fuji. The address and vote will be public.',ineligible:'The demo resident is not eligible in the Inland Area. No vote will be sent.',availability:'Checking Fuji…',unavailable:'Test signing is not enabled. No transaction was sent.',walletUnavailable:'Wallet voting is not enabled yet for this area. No signature was requested.',pending:'Waiting for confirmation on Fuji. Do not vote twice.',read:'Check status',send:'Record priority on Fuji',code:'Private demo code',missingCode:'Enter the access code.',denied:'This code does not authorize the demo.',offline:'We could not confirm this operation. Check its status before trying again.',conflict:'A different priority has already been recorded.',confirmed:'The receipt was confirmed on Fuji.',scan:'View in explorer',steps:['Resident vote','Council referral','Foundation acceptance'],waiting:'No confirmed receipt',outside:'Outside the pilot',open:'Voting enabled',go:'Go to map',local:'Does not report real aid or deliveries.'}
+  simulation:'Sponsored voting uses test funds on Avalanche Fuji. No real money or aid changes hands.',walletDesc:'Use a test account on Avalanche Fuji. The address and vote will be public.',ineligible:'Voting in this demo is open in the Coastal Area.',goCoast:'Go to the Coastal Area',availability:'Checking Fuji…',unavailable:'Test signing is not enabled. No transaction was sent.',walletUnavailable:'Wallet voting is not enabled yet for this area. No signature was requested.',pending:'Waiting for confirmation on Fuji. Do not vote twice.',read:'Check status',send:'Record priority on Fuji',code:'Private demo code',missingCode:'Enter the access code.',denied:'This code does not authorize the demo.',offline:'We could not confirm this operation. Check its status before trying again.',conflict:'A different priority has already been recorded.',confirmed:'The receipt was confirmed on Fuji.',scan:'View in explorer',steps:['Resident vote','Council referral','Foundation acceptance'],waiting:'No confirmed receipt',outside:'Outside the pilot',open:'Voting enabled',go:'Go to map',local:'Does not report real aid or deliveries.'}
 };
 const onboarding={
  es:{
@@ -124,11 +124,11 @@ function walletError(error){
 const n=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
 const b=(title,cls,fn)=>{const e=n('button',cls,title);e.type='button';e.addEventListener('click',fn);return e;};
 const tt=()=>{const l=document.documentElement.lang.startsWith('en')?'en':'es';return {...copy[l],...walletCopy[l],...recoveryCopy[l],...onboarding[l],...sponsoredStatusCopy[l],...uxCopy[l],...flowCopy[l],...stageHelp[l]};};
-function pinIcon(){
+function pinIcon(locked=false){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
  const p=document.createElementNS(svg.namespaceURI,'path');
- p.setAttribute('d','M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0ZM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z');
+ p.setAttribute('d',locked?'M6 10h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Zm2 0V7a4 4 0 1 1 8 0v3m-4 4v2':'M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0ZM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z');
  p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','1.8');svg.append(p);return svg;
 }
 function coast(){
@@ -199,9 +199,50 @@ function mount(){
   const link=e.target.closest('a[href="#consulta"]');if(!link)return;
   e.preventDefault();focusMap();
  });
- new MutationObserver(()=>{paintMap();if(dialog.open)paintPanel();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- paintMap();
+ new MutationObserver(()=>{paintMap();paintImpact();if(dialog.open)paintPanel();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ paintMap();paintImpact();
  if(location.hash==='#consulta'||location.hash==='#mapa-zonas')requestAnimationFrame(()=>focusMap(selectedZone));
+}
+function paintImpact(){
+ const results=document.getElementById('resultados');
+ if(!results)return;
+ const en=document.documentElement.lang.startsWith('en');
+ const t=en?{
+   heading:'A vote that leads to a response',
+   track:'WEB3 FOR REAL IMPACT',
+   lead:'After a disaster, asking what people need is only the first step. VACA shows which needs were prioritized, who referred the request, and whether a foundation accepted it.',
+   items:[
+    ['A verifiable vote','The Fuji contract accepts votes from eligible wallets. Anyone can check the recorded priority and its transaction in Snowtrace, without relying on a screenshot or a spreadsheet.'],
+    ['An accountable handoff','The neighborhood council signs the referral. The foundation signs its acceptance. Each step has its own receipt, so coordinators can tell what’s still pending.']
+   ],
+   limit:'The record proves what was signed on Fuji, not a person’s identity or that aid was delivered.',
+   proof:'View a verified referral on Snowtrace'
+ }:{
+   heading:'Un voto que se convierte en una respuesta',
+   track:'WEB3 FOR REAL IMPACT',
+   lead:'Tras una emergencia, preguntar qué hace falta es solo el primer paso. VACA muestra qué necesidades se priorizaron, quién derivó la solicitud y si una fundación aceptó hacerse cargo.',
+   items:[
+    ['Un voto verificable','El contrato en Fuji acepta votos de billeteras habilitadas. Cualquiera puede comprobar en Snowtrace qué prioridad quedó registrada y ver su transacción, sin depender de una captura o una planilla.'],
+    ['Una derivación con responsables','La junta de vecinos firma la derivación y la fundación firma su aceptación. Cada paso deja su propio comprobante, así quienes coordinan la ayuda pueden ver qué sigue pendiente.']
+   ],
+   limit:'El registro prueba qué se firmó en Fuji, no la identidad de una persona ni que la ayuda haya sido entregada.',
+   proof:'Ver una derivación confirmada en Snowtrace'
+ };
+ let section=document.getElementById('impacto-vaca');
+ if(!section){
+   section=n('section','vmap-impact');section.id='impacto-vaca';
+   section.setAttribute('aria-labelledby','impacto-vaca-title');results.before(section);
+ }
+ const content=n('div','wrap'), title=n('h2',null,t.heading), cards=n('div','vmap-impact-cards');
+ title.id='impacto-vaca-title';
+ for(const [name,description] of t.items){
+   const card=n('div','vmap-impact-card');
+   card.append(n('h3',null,name),n('p',null,description));cards.append(card);
+ }
+ content.append(n('p','vmap-impact-tag',t.track),title,n('p','vmap-impact-lead',t.lead),
+   cards,n('p','vmap-impact-limit',t.limit),
+   outlink(t.proof,'https://testnet.snowtrace.io/tx/'+archiveHashes[1]));
+ section.replaceChildren(content);
 }
 function focusMap(zone=0){
  host.scrollIntoView({block:'center',behavior:'instant'});
@@ -214,14 +255,18 @@ function paintMap(){
  c.zones.forEach((name,i)=>{
   const pin=b('',i===0?'vmap-pin is-coast':'vmap-pin is-inland',()=>openZone(i,pin));pin.dataset.zone=String(i);
   pin.setAttribute('aria-label',name+' · '+(i===0?c.open:c.outside));
-  pin.append(pinIcon(),n('span',null,name));map.append(pin);
+  const caption=n('span',null,name);
+  if(i===1)caption.append(n('br'),n('small',null,c.outside));
+  pin.append(pinIcon(i===1),caption);map.append(pin);
  });
  host.replaceChildren(label,n('p','vmap-caption',c.mapFlow),map,n('p','vmap-caption',c.scope));
  if(activeZone==='0'||activeZone==='1')host.querySelector('[data-zone="'+activeZone+'"]')?.focus({preventScroll:true});
  if(opener?.dataset.zone)opener=host.querySelector('[data-zone="'+opener.dataset.zone+'"]');
 }
 function openZone(i,button){
- selectedZone=i;storePublic();opener=button;paintPanel();dialog.showModal();
+ selectedZone=i;storePublic();opener=button;paintPanel();
+ if(!dialog.open)dialog.showModal();
+ panel.querySelector('[data-ui="close"]')?.focus({preventScroll:true});
  if(i===0&&mode!=='local')void request('GET');
 }
 function outlink(label,href){
@@ -252,7 +297,16 @@ function paintPanel(){
  const top=n('div','vmap-panel-top'),close=b('×','vmap-close',()=>dialog.close());close.setAttribute('aria-label',c.close);close.dataset.ui='close';
  top.append(n('span','vmap-kicker',c.zones[selectedZone]),close);
  const title=n('h2',null,selectedZone===0?c.priority:c.zones[selectedZone]);title.id='vmap-title';panel.replaceChildren(top,title);
- if(selectedZone===1){panel.append(n('p',null,c.ineligible));close.focus();return;}
+ if(selectedZone===1){
+   const next=b(c.goCoast,'vmap-primary',()=>{
+     const coastalPin=host.querySelector('[data-zone="0"]');
+     if(coastalPin)openZone(0,coastalPin);
+   });
+   next.dataset.ui='go-coast';
+   panel.append(n('p','vmap-state',c.ineligible),next);
+   panel.querySelector('[data-ui="'+(oldFocus==='go-coast'?'go-coast':'close')+'"]')?.focus({preventScroll:true});
+   return;
+ }
  const switches=n('div','vmap-switch');switches.setAttribute('role','group');switches.setAttribute('aria-label',c.mode);
  for(const [key,label] of [['local',c.tryLocal],['wallet',c.realVote]]){const toggle=b(label,null,()=>{
    mode=key;storePublic();paintPanel();
