@@ -26,6 +26,14 @@ Cada código permite **una ronda de tres pasos**. Si muestra «Recorrido complet
 | 4 | `3f5a54c6d89cfa452234285bc75a366bea99200cd5888b7b` |
 | 5 | `82b2dc484f32e793a25976b926ad9a94911aaf16bafde772` |
 
+## Invitación para usar mi billetera Fuji
+
+Para probar **los tres pasos con tu propia billetera**, pide al equipo de VACA un código asignado a tu **dirección pública `0x…` de Avalanche Fuji**, por el mismo canal por el que recibiste la demo. Recibirás el código y el enlace a la vista que lo acepta. No compartas tu frase de recuperación ni tu clave privada.
+
+En esa vista, abre **Sector Costero → Votar en Fuji → Mi billetera Fuji**, ingresa tu código y conecta la misma cuenta. Tu billetera firma solo el voto; la junta y la fundación firman los pasos siguientes. Los cinco códigos de arriba son exclusivos de **Billetera de VACA** y no sirven en este modo.
+
+Si solo quieres probar un voto con tu propia billetera **sin pedir un código**, usa [la demo pública](https://vaca-fuji-jurado.vercel.app/) y elige **Mi billetera Fuji**. Ese recorrido registra el voto, no el circuito de tres pasos.
+
 ## Comprobantes
 
 - [Contrato de la demo de evaluación](https://testnet.snowtrace.io/address/0xb40ab397b68612200edc24dd0687a598451a0bc1). Rondas completas ya verificadas:
