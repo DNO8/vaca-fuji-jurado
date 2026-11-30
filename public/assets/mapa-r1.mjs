@@ -13,9 +13,9 @@ export function sponsoredRequest(method,invite,stage,choice){
 const stepKeys=['vote','refer','accept'];
 // A separately verified, completed Fuji round; never included in live receipts.
 const archiveHashes=[
- '0x7e74b08ac0cc68563a3561ca99453477014c59537f8bf65446307ec1d875c468',
- '0x3a4156c09d68b60cd233317faa01aad172b5973ba438635250262ea13c79ab95',
- '0x6a83b0a61011d34a4f6d70900068af07b746ae34a147c3312ccb878d4de831af',
+ '0xc252d76597d592668e975f355fa5abd5f1cb2367b8d85de50a5deddb6ca02dec',
+ '0x6e54a48c96c9d4672756c0889b23e0e76a67bc8df1ff64f54e12a71daacd5f81',
+ '0x23af245f652a4e64b89b347a84f5a01f38c1b24855bfeec87f94b577aab5838a',
 ];
 const validHash=/^0x[0-9a-f]{64}$/;
 const accountOK=a=>typeof a==='string'&&/^0x[0-9a-f]{40}$/i.test(a)&&!/^0x0{40}$/i.test(a);
@@ -328,7 +328,13 @@ function paintPanel(){
    link.dataset.ui='vaca-readme-help';
    panel.append(link);
  }
- if(mode==='local'||mode==='demo'){
+ if(mode==='wallet'&&!walletPending&&!walletProof&&!walletUncertain){
+   const link=outlink(es?'Cómo pedir una invitación para los tres pasos':'How to request an invitation for all three steps',
+     'https://github.com/DNO8/vaca-fuji-jurado/blob/main/README.md#invitación-para-usar-mi-billetera-fuji');
+   link.dataset.ui='own-readme-help';
+   panel.append(link);
+ }
+ if(['local','demo','wallet'].includes(mode)){
    const archive=n('details','vmap-archive');
    archive.append(n('summary',null,c.archiveShort),n('p',null,c.archiveLead));
    const list=n('ol','vmap-receipts');
@@ -486,4 +492,3 @@ if(typeof document!=='undefined'){
  const observer=new MutationObserver(()=>{mount();if(host)observer.disconnect();});
  observer.observe(document.getElementById('root'),{subtree:true,childList:true});mount();if(host)observer.disconnect();
 }
-
