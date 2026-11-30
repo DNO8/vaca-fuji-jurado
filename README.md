@@ -45,6 +45,21 @@ En el Sector Costero puedes elegir **Alimentos**, **Agua** o **Abrigo**. Se regi
 - [Contrato del voto conectado](https://testnet.snowtrace.io/address/0xB316201f97E1DcDb866Cca301508d562ddC966cA) y [voto por agua con Core](https://testnet.snowtrace.io/tx/0xa35ed0a8e07329ef9fb7c7368cf1d5cebe09299898ccfc042b802d5425e65eb0).
 - [Contrato de la ronda histórica](https://testnet.snowtrace.io/address/0x45c07b8abe233405fcbfd82e279884af2de2f13c): [voto](https://testnet.snowtrace.io/tx/0x7e74b08ac0cc68563a3561ca99453477014c59537f8bf65446307ec1d875c468), [derivación](https://testnet.snowtrace.io/tx/0x3a4156c09d68b60cd233317faa01aad172b5973ba438635250262ea13c79ab95) y [aceptación](https://testnet.snowtrace.io/tx/0x6a83b0a61011d34a4f6d70900068af07b746ae34a147c3312ccb878d4de831af).
 
+## Verificación para el jurado · AVAXSKILLS
+
+1. Abre la [demo pública](https://vaca-fuji-jurado.vercel.app/), elige **Sector Costero** y selecciona **Billetera de VACA**. El formulario indica dónde obtener el código y cómo abrir la demo con firma; la web pública no custodia claves.
+2. Para revisar evidencia sin código ni billetera, abre los comprobantes de arriba. También puedes validarlos directamente contra el RPC de Fuji C-Chain (43113) con Node.js 22 o superior:
+
+   ```sh
+   node scripts/verify-fuji-receipts.mjs
+   ```
+
+   El script es de solo lectura: comprueba éxito y finalidad, contrato emisor, evento por etapa, orden, prioridad compartida y firmantes distintos. La muestra incluye **dos rondas de Agua completas** y **voto + derivación de Abrigo**; no presenta una aceptación de Abrigo como confirmada.
+
+- [Frontend UX](https://avaxskills.com/frontend-ux/SKILL.md): ensayo, billetera propia y billetera patrocinada son rutas distintas. El voto propio exige Fuji; la interfaz distingue una firma pendiente de una transacción con comprobante.
+- [Contract Verification](https://avaxskills.com/contract-verification/SKILL.md): el código publicado se recompiló y coincidió con la entrada de despliegue y con el bytecode de Fuji, incluidos los argumentos inmutables. Es una comprobación independiente; la fuente aún no figura como verificada en Snowtrace.
+- [Security](https://avaxskills.com/security/SKILL.md) y [QA](https://avaxskills.com/qa/SKILL.md): el contrato separa los roles, valida el plazo e impide avanzar fuera de orden. Se probaron ambos recorridos, expiración y doble clic en red local de pruebas. La demo usa roles y zonas ficticios: no certifica identidad, entrega de ayuda ni preparación para mainnet.
+
 ## Código de la demo
 
 `public/` contiene los archivos web desplegados, incluido el build de React, los recursos visuales y el módulo del mapa. Conserva [el aviso de React Bits](public/react-bits-license.txt), incluido como parte de esta aplicación. `api/` contiene las funciones públicas de solo lectura, sin el backend privado. El código fuente del contrato de evaluación está en `contracts/`.
