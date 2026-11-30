@@ -1,5 +1,7 @@
 const endpoint='/api/governance'; // Existing connected-wallet GET only.
 const sponsoredEndpoint='/api/governance-explicit';
+// Same guest link published in the jury README, not a signing credential.
+const juryUrl="https://vaca-gobernanza-react-preview-hkoqb8t8y.vercel.app/?_vercel_share=15cV2FzkbNMoCg1HsifeLAkDBabkNSII";
 export function sponsoredRequest(method,invite,stage,choice){
  const headers={Accept:'application/json'};
  if(invite)headers.Authorization='Bearer '+invite;
@@ -342,7 +344,23 @@ function paintPanel(){
    });
    action.dataset.ui='primary';action.disabled=localChoice===null;panel.append(action);
  }else if(mode==='demo'){
-   live.textContent=c.lockedShort;panel.append(live);
+   live.textContent=es?'Ingresa tu código para abrir la vista de Fuji. No necesitas conectar una billetera.':'Enter your code to open the Fuji demo. No wallet connection is required.';
+   panel.append(live);
+   const row=n('div','vmap-invite');
+   const label=n('label',null,es?'Código de invitación':'Invitation code');label.htmlFor='vmap-vaca-code';
+   const field=n('input');field.type='password';field.id='vmap-vaca-code';field.dataset.ui='code';field.autocomplete='off';field.autocapitalize='none';field.spellcheck=false;field.maxLength=64;field.value=draft;
+   const status=n('p','vmap-state');status.setAttribute('role','alert');
+   const open=()=>{
+     const token=field.value.trim().toLowerCase();
+     if(!/^[0-9a-f]{48}$/.test(token)){status.textContent=es?'Pega el código de 48 caracteres que figura en el README.':'Paste the 48-character code from the README.';field.setAttribute('aria-invalid','true');field.focus();return;}
+     const url=new URL(juryUrl);url.hash=new URLSearchParams({demo:token}).toString();
+     field.value='';location.assign(url.toString());
+   };
+   const go=b(es?'Continuar con el código':'Continue with code','vmap-primary',open);
+   field.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();open();}});
+   field.addEventListener('input',()=>{field.removeAttribute('aria-invalid');status.textContent='';});
+   row.append(label,field,go,status);panel.append(row);
+
  }else{
    const step=walletPending?'read':!walletAccount?'connect':'send', present=hasProvider();
    const chosen=walletPending?.choice??choice;

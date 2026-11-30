@@ -78,3 +78,10 @@
  .vmap-panel .vmap-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
  .vmap-panel .vmap-switch [data-ui="mode-demo"]{grid-column:1/-1}
 }
+.fuji-tally-bar{display:block;width:100%;height:.6rem;appearance:none;border:0;border-radius:99px;overflow:hidden;background:#eae9e0;color:#376389}
+.fuji-tally-bar::-webkit-progress-bar{background:#eae9e0}
+.fuji-tally-bar::-webkit-progress-value{background:#376389;border-radius:99px}
+.fuji-tally-bar::-moz-progress-bar{background:#376389;border-radius:99px}
+.fuji-tally-refresh{display:block;margin-top:14px;min-height:44px;padding:6px 13px;border-radius:8px;border:1px solid #849db4;background:#eef4fa;color:#163850;font:inherit;cursor:pointer}
+.fuji-tally-refresh[aria-busy=true]{opacity:.7}
+.vmap-invite{margin:.5rem 0 .8rem}

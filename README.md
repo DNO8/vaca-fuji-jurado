@@ -6,6 +6,7 @@ Un vecino vota por agua, alimentos o abrigo. La junta de vecinos deriva la prior
 
 - En **Sector Costero → Ensayar sin billetera**, prueba los tres pasos sin enviar transacciones. **Sector Interior** muestra el caso no habilitado.
 - En **Votar en Fuji**, una billetera compatible puede firmar un voto de prueba. Usa solo una cuenta de Fuji con tAVAX. El servidor verifica la transacción y su evento; nunca recibe ni guarda claves.
+- **Resultados** lee los votos finalizados de los dos contratos Fuji que usa la demo. No suma ensayos, derivaciones ni aceptaciones. Se actualiza automáticamente y permite actualizar a mano.
 - **Ver un ejemplo real en Snowtrace** enlaza una ronda de tres pasos ya finalizada, distinta del voto con Core. El modo de firma patrocinada de VACA no está habilitado en esta copia pública.
 
 ## Demo para el jurado: voto en Fuji sin conectar una billetera
@@ -47,7 +48,7 @@ En el Sector Costero puedes elegir **Alimentos**, **Agua** o **Abrigo**. Se regi
 
 ## Verificación para el jurado · AVAXSKILLS
 
-1. Abre la [demo pública](https://vaca-fuji-jurado.vercel.app/), elige **Sector Costero** y selecciona **Billetera de VACA**. El formulario indica dónde obtener el código y cómo abrir la demo con firma; la web pública no custodia claves.
+1. Abre la [demo pública](https://vaca-fuji-jurado.vercel.app/), elige **Sector Costero** y selecciona **Billetera de VACA**. El formulario acepta el código que figura en este README y abre la vista de evaluación. Allí selecciona Sector Costero para firmar; la web pública no custodia claves.
 2. Para revisar evidencia sin código ni billetera, abre los comprobantes de arriba. También puedes validarlos directamente contra el RPC de Fuji C-Chain (43113) con Node.js 22 o superior:
 
    ```sh
