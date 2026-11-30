@@ -36,6 +36,9 @@ Si solo quieres probar un voto con tu propia billetera **sin pedir un código**,
 
 ## Comprobantes
 
+En el Sector Costero puedes elegir **Alimentos**, **Agua** o **Abrigo**. Se registra una prioridad por ronda; el ensayo permite volver a probar las tres por separado.
+
+- **Ronda de Abrigo (video de pitch):** [voto del vecino](https://testnet.snowtrace.io/tx/0x4e4017db8f0d32dd44a7c88a961528632107249d3b7b4f131644456af9e11e3e) y [derivación de la junta](https://testnet.snowtrace.io/tx/0xda65cafb098ee446dd00f51fbd29859b72650ccb86447e0b6c21b488864e87e3) confirmados. El video indica el estado de la aceptación al grabarse. Las rondas completas por Agua están documentadas abajo.
 - [Contrato de la demo de evaluación](https://testnet.snowtrace.io/address/0xb40ab397b68612200edc24dd0687a598451a0bc1). Rondas completas ya verificadas:
   - Billetera de VACA desde la web: [voto](https://testnet.snowtrace.io/tx/0xc252d76597d592668e975f355fa5abd5f1cb2367b8d85de50a5deddb6ca02dec), [derivación](https://testnet.snowtrace.io/tx/0x6e54a48c96c9d4672756c0889b23e0e76a67bc8df1ff64f54e12a71daacd5f81) y [aceptación](https://testnet.snowtrace.io/tx/0x23af245f652a4e64b89b347a84f5a01f38c1b24855bfeec87f94b577aab5838a).
   - Billetera propia con una cuenta de prueba: [voto](https://testnet.snowtrace.io/tx/0xfdc5d62e5f93f0d0ed16e889c2a0a41173684ac4bf942192909d008c44ed3c65), [derivación](https://testnet.snowtrace.io/tx/0x468ac16bc2c990f11e0434d63d5e83da49bb8dab9d25d92f8bc19af95a362f2b) y [aceptación](https://testnet.snowtrace.io/tx/0x5787fbbc896d7db0b9b4729f29f1ff7305a6e2797b05d0743e94c23e50c1bd8b).
