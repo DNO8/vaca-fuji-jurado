@@ -68,3 +68,13 @@
 .vmap-impact-card p{margin:0;line-height:1.55}
 .vmap-impact-limit{margin:1rem 0 0;font-size:.88rem;color:#365267}
 @media(max-width:620px){.vmap-impact-cards{grid-template-columns:1fr}}
+
+/* Keep the three demo routes equally reachable and help links separately tappable. */
+.vmap-panel .vmap-switch{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vmap-panel-links{display:grid;justify-items:start;gap:8px;margin-top:10px}
+.vmap-panel-links>a{margin:0;padding:4px 10px;border:1px solid #b5c8da;border-radius:8px;background:#eef4fa;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+.vmap-panel :is(a,button,summary):focus-visible{outline:2px solid #12456e;outline-offset:2px}
+@media(max-width:420px){
+ .vmap-panel .vmap-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vmap-panel .vmap-switch [data-ui="mode-demo"]{grid-column:1/-1}
+}

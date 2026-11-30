@@ -25,8 +25,8 @@ const uxCopy={
  en:{scope:'Avalanche Fuji demo · Fictional areas and roles. No real money or aid is distributed.',mapFlow:'Choose an area on the map. A resident votes, the council refers the request, and the foundation accepts responsibility.',archiveLead:'Example from a completed round. These are real receipts; opening them sends no transactions.',demoModeHint:'An invitation is required to try all three VACA signatures. You can view the full example without a code.',demoDone:'Demo complete: the foundation accepted responsibility. This does not confirm a delivery.',walletOnly:'Your wallet records the resident vote. The example also shows the council referral and foundation acceptance.',privacy:'Votes and wallet addresses are public on Fuji. Use test accounts and no personal data.',walletInFlight:'Your wallet may have sent the vote. Check its activity before signing again; this tab will not request another signature.',checkingDemo:'Checking if the VACA test wallet is enabled…'}
 };
 const flowCopy={
- es:{tryLocal:'Ensayar sin billetera',realVote:'Votar en Fuji',localBadge:'Simulación · no envía transacciones',localSteps:['Simular voto','Simular derivación','Simular aceptación'],localEvents:['Voto de prueba registrado.','La junta deriva la solicitud.','La fundación acepta hacerse cargo.'],localDone:'Ensayo completo. No se envió ninguna transacción.',reset:'Volver a ensayar',sponsoredRoute:'Billetera de VACA',walletHelpShort:'Cómo conectar una billetera',noProvider:'No hay una billetera conectable en este navegador.',walletShort:'Requiere una billetera en Fuji. La dirección y el voto serán públicos.',lockedShort:'Para votar con la billetera de VACA, abre la vista de evaluación desde el README y usa un código.',archiveShort:'Ver un ejemplo real en Snowtrace',editChoice:'Prioridad:',nothing:'Elige una opción para continuar.'},
- en:{tryLocal:'Try without a wallet',realVote:'Vote on Fuji',localBadge:'Simulation · no transactions sent',localSteps:['Simulate vote','Simulate referral','Simulate acceptance'],localEvents:['Test vote recorded.','The council refers the request.','The foundation accepts responsibility.'],localDone:'Practice complete. No transaction was sent.',reset:'Start over',sponsoredRoute:'VACA wallet',walletHelpShort:'How to connect a wallet',noProvider:'This browser has no connectable wallet.',walletShort:'Requires a Fuji wallet. The address and vote will be public.',lockedShort:'To vote with the VACA wallet, open the review demo from the README and use an invitation code.',archiveShort:'View a real example on Snowtrace',editChoice:'Priority:',nothing:'Choose an option to continue.'}
+ es:{tryLocal:'Ensayar sin billetera',realVote:'Votar en Fuji',localBadge:'Simulación · no envía transacciones',localSteps:['Simular voto','Simular derivación','Simular aceptación'],localEvents:['Voto de prueba registrado.','La junta deriva la solicitud.','La fundación acepta hacerse cargo.'],localDone:'Ensayo completo. No se envió ninguna transacción.',reset:'Volver a ensayar',sponsoredRoute:'Billetera de VACA',walletHelpShort:'Cómo conectar una billetera',noProvider:'No hay una billetera conectable en este navegador.',walletShort:'Requiere una billetera en Fuji. La dirección y el voto serán públicos.',lockedShort:'No necesitas instalar ni conectar una billetera. En el README encontrarás un código de invitación y el enlace a la demo que firma en Fuji.',archiveShort:'Ver un ejemplo real en Snowtrace',editChoice:'Prioridad:',nothing:'Elige una opción para continuar.'},
+ en:{tryLocal:'Try without a wallet',realVote:'Vote on Fuji',localBadge:'Simulation · no transactions sent',localSteps:['Simulate vote','Simulate referral','Simulate acceptance'],localEvents:['Test vote recorded.','The council refers the request.','The foundation accepts responsibility.'],localDone:'Practice complete. No transaction was sent.',reset:'Start over',sponsoredRoute:'VACA wallet',walletHelpShort:'How to connect a wallet',noProvider:'This browser has no connectable wallet.',walletShort:'Requires a Fuji wallet. The address and vote will be public.',lockedShort:'No wallet installation or connection needed. The README has an invitation code and a link to the demo that signs on Fuji.',archiveShort:'View a real example on Snowtrace',editChoice:'Priority:',nothing:'Choose an option to continue.'}
 };
 const stageHelp={
  es:{refer:'La junta de vecinos toma la prioridad votada y le pide a la fundación que se haga cargo.',accept:'La fundación confirma que toma la solicitud. La entrega todavía no se ha hecho.'},
@@ -267,7 +267,7 @@ function openZone(i,button){
  selectedZone=i;storePublic();opener=button;paintPanel();
  if(!dialog.open)dialog.showModal();
  panel.querySelector('[data-ui="close"]')?.focus({preventScroll:true});
- if(i===0&&mode!=='local')void request('GET');
+ if(i===0&&mode==='wallet')void request('GET');
 }
 function outlink(label,href){
  const a=n('a','vmap-help-link',label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;
@@ -308,10 +308,10 @@ function paintPanel(){
    return;
  }
  const switches=n('div','vmap-switch');switches.setAttribute('role','group');switches.setAttribute('aria-label',c.mode);
- for(const [key,label] of [['local',c.tryLocal],['wallet',c.realVote]]){const toggle=b(label,null,()=>{
+ for(const [key,label] of [['local',c.tryLocal],['wallet',c.realVote],['demo',c.sponsoredRoute]]){const toggle=b(label,null,()=>{
    mode=key;storePublic();paintPanel();
    if(key==='wallet'&&!walletConfig)void request('GET');
- });toggle.dataset.ui='mode-'+key;toggle.setAttribute('aria-pressed',String(mode===key||key==='wallet'&&mode==='demo'));switches.append(toggle);}
+ });toggle.dataset.ui='mode-'+key;toggle.setAttribute('aria-pressed',String(mode===key));switches.append(toggle);}
  panel.append(switches);
  if(mode==='local')panel.append(n('p','vmap-state',c.localBadge));
  if(mode==='wallet')panel.append(n('p','vmap-state',c.walletShort));
@@ -364,8 +364,10 @@ function paintPanel(){
    const state=n('p','vmap-state',c[walletNotice]??(busy?c.availability:!present&&!walletPending?c.noProvider:!walletConfig?c[walletStatus]??c.walletUnavailable:walletAccount?c.connectedReady:''));
    live.textContent=state.textContent;panel.append(live);
    if(!walletProof&&!walletPending&&!present){const details=n('details','vmap-archive');details.append(n('summary',null,c.walletHelpShort));addOnboarding(details,c);panel.append(details);}
-   if(walletNotice==='wrongNetwork')panel.append(outlink(c.networkGuide,'https://support.avax.network/en/articles/6224787-how-to-connect-to-the-fuji-testnet'));
-   if(walletNotice==='noGas')panel.append(outlink(c.gasGuide,'https://build.avax.network/console/primary-network/faucet'));
+   const guides=n('div','vmap-panel-links');
+   if(walletNotice==='wrongNetwork')guides.append(outlink(c.networkGuide,'https://support.avax.network/en/articles/6224787-how-to-connect-to-the-fuji-testnet'));
+   if(walletNotice==='noGas')guides.append(outlink(c.gasGuide,'https://build.avax.network/console/primary-network/faucet'));
+   if(guides.childElementCount)panel.append(guides);
    const list=n('ol','vmap-receipts'),item=n('li');
    if(walletProof){
      item.append(n('strong',null,c.myReceipt));
@@ -373,21 +375,19 @@ function paintPanel(){
      list.append(item);panel.append(list);
    }else if(walletPending)panel.append(n('p','vmap-state',c.waitingReceipt));
  }
- if(mode==='wallet'&&!walletPending&&!walletProof&&!walletUncertain){
-   const use=b(c.sponsoredRoute,'vmap-text-action',()=>{mode='demo';storePublic();paintPanel();});
-   use.dataset.ui='sponsored-route';panel.append(use);
- }
+ const help=n('div','vmap-panel-links');
  if(mode==='demo'){
-   const link=outlink(es?'Obtén el código de invitación aquí':'Get an invitation code here','https://github.com/DNO8/vaca-fuji-jurado/blob/main/README.md#demo-para-el-jurado-voto-en-fuji-sin-conectar-una-billetera');
+   const link=outlink(es?'Abrir README y obtener código ↗':'Open README and get a code ↗','https://github.com/DNO8/vaca-fuji-jurado#demo-para-el-jurado-voto-en-fuji-sin-conectar-una-billetera');
    link.dataset.ui='vaca-readme-help';
-   panel.append(link);
+   help.append(link);
  }
  if(mode==='wallet'&&!walletPending&&!walletProof&&!walletUncertain){
-   const link=outlink(es?'Cómo pedir una invitación para los tres pasos':'How to request an invitation for all three steps',
-     'https://github.com/DNO8/vaca-fuji-jurado/blob/main/README.md#invitación-para-usar-mi-billetera-fuji');
+   const link=outlink(es?'Cómo pedir una invitación para los tres pasos ↗':'How to request an invitation for all three steps ↗',
+     'https://github.com/DNO8/vaca-fuji-jurado#invitación-para-usar-mi-billetera-fuji');
    link.dataset.ui='own-readme-help';
-   panel.append(link);
+   help.append(link);
  }
+ if(help.childElementCount)panel.append(help);
  if(['local','demo','wallet'].includes(mode)){
    const archive=n('details','vmap-archive');
    archive.append(n('summary',null,c.archiveShort),n('p',null,c.archiveLead));
