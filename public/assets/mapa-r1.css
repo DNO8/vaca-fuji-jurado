@@ -57,3 +57,14 @@
 .vmap-panel .vmap-text-action{border:0;border-radius:5px;background:transparent;color:#12456e;padding-inline:0;text-decoration:underline;text-underline-offset:3px}
 .vmap-panel .vmap-archive{margin-top:.45rem;font-size:.86rem}
 .vmap-panel .vmap-archive summary{min-height:44px;line-height:1.3;padding-block:.8rem;cursor:pointer;color:#12456e;text-decoration:underline;text-underline-offset:3px}
+
+.vmap-impact{padding:clamp(38px,7vw,92px) 0;background:#f4f8fb;color:#182c41;border-block:1px solid #c9d9e5}
+.vmap-impact .vmap-impact-tag{margin:0 0 .65rem;color:#295d79;font-size:.73rem;font-weight:800;letter-spacing:.11em}
+.vmap-impact h2{margin:0;font-size:clamp(1.65rem,4.4vw,3.1rem);line-height:1.13}
+.vmap-impact-lead{max-width:70ch;margin:1rem 0 1.4rem;line-height:1.6}
+.vmap-impact-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vmap-impact-card{padding:clamp(14px,3vw,24px);border:1px solid #bcd1e0;border-radius:16px;background:#fff}
+.vmap-impact-card h3{margin:0 0 .45rem;font-size:1.13rem}
+.vmap-impact-card p{margin:0;line-height:1.55}
+.vmap-impact-limit{margin:1rem 0 0;font-size:.88rem;color:#365267}
+@media(max-width:620px){.vmap-impact-cards{grid-template-columns:1fr}}
